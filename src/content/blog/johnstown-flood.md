@@ -1,5 +1,5 @@
 ---
-title: "The Dam That Killed 2,209 People in 10 Minutes | Johnstown Flood 1889"
+title: "The Dam That Killed 2,209 People in 10 Minutes"
 description: "The story of the Johnstown Flood of 1889, when a neglected dam burst and sent 20 million tons of water crashing into a Pennsylvania steel town, killing 2,209 people in minutes."
 publishDate: 2026-03-04
 tags: ["flood", "dam failure", "historical", "pennsylvania"]
