@@ -3,8 +3,8 @@ title: "The Town That's Been on Fire for 62 Years | Centralia, Pennsylvania"
 description: "The story of Centralia, Pennsylvania, where an underground coal mine fire has been burning since 1962, forcing the evacuation of an entire town that still smolders today."
 publishDate: 2026-03-11
 tags: ["mine fire", "abandoned town", "pennsylvania", "ongoing disaster"]
-youtubeVideoId: "84j6BkdcddQ"
-featuredImage: "https://img.youtube.com/vi/84j6BkdcddQ/maxresdefault.jpg"
+youtubeVideoId: "MFLOghhVM0Q"
+featuredImage: "https://img.youtube.com/vi/MFLOghhVM0Q/maxresdefault.jpg"
 keyFacts:
   - "The Centralia mine fire started in 1962 and is still burning over 60 years later."
   - "Congress allocated $42 million in 1984 to relocate Centralia's residents."
