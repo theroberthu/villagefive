@@ -2,10 +2,22 @@
 import Base from '../layouts/Base.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import VideoCard from '../components/VideoCard.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
 import videos from '../data/videos.json';
 
 const latestVideo = videos[0];
 const recentVideos = videos.slice(1, 7);
+
+const allPosts = await getCollection('blog');
+const recentPosts = allPosts
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+  .slice(0, 6);
+
+function estimateReadTime(body: string): number {
+  const words = body.split(/\s+/).length;
+  return Math.max(1, Math.round(words / 200));
+}
 
 const orgSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -168,6 +180,34 @@ const videoSchema = JSON.stringify({
           rel="noopener noreferrer"
         >
           View All on YouTube
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Articles -->
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <h2>Latest Articles</h2>
+        <p>Deep dives into forgotten disasters</p>
+      </div>
+      <div class="article-grid">
+        {recentPosts.map(post => (
+          <BlogCard
+            slug={post.id}
+            title={post.data.title}
+            description={post.data.description}
+            publishDate={post.data.publishDate}
+            tags={post.data.tags}
+            featuredImage={post.data.featuredImage}
+            readTime={estimateReadTime(post.body || '')}
+          />
+        ))}
+      </div>
+      <div class="view-all">
+        <a class="btn btn-secondary btn-lg" href="/blog/">
+          View All Articles
         </a>
       </div>
     </div>
@@ -351,6 +391,25 @@ const videoSchema = JSON.stringify({
     color: var(--text-tertiary);
     letter-spacing: var(--ls-wide);
     text-transform: uppercase;
+  }
+
+  /* ── Article Grid ──────────────────────────────────────── */
+  .article-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 640px) {
+    .article-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .article-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   /* ── View All Link ─────────────────────────────────────── */
